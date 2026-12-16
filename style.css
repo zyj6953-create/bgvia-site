@@ -1,0 +1,48 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#6c4cf1;--brand2:#8b6cff;--ink:#17142b;--muted:#5b5670;--bg:#f7f6fc;--card:#fff;--line:#e6e2f5}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand);text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:800;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:22px;align-items:center}.nav nav a{color:var(--ink);font-weight:500}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;border:0;border-radius:10px;padding:12px 24px;font-size:16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{padding:8px 16px;font-size:14px}
+.btn-ghost{background:#fff;color:var(--brand)!important;border:2px solid var(--brand)}
+main{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:56px 0 28px}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin:18px auto 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(80,60,180,.07)}
+.tool{padding:26px;margin:10px 0 40px}
+.drop{border:2.5px dashed #c9bdf5;border-radius:14px;padding:56px 20px;text-align:center;cursor:pointer;background:#fbfaff}
+.drop:hover,.drop.over{border-color:var(--brand);background:#f2eeff}
+.drop-icon{font-size:40px;color:var(--brand)}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.work{margin-top:6px}
+.preview-wrap{position:relative;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#e9e6f5 0% 25%,#fff 0% 50%) 0 0/24px 24px;min-height:280px;display:flex;align-items:center;justify-content:center}
+.preview-wrap.white{background:#fff}
+#preview{max-width:100%;max-height:520px;display:block}
+.busy{position:absolute;inset:0;background:rgba(255,255,255,.82);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted)}
+.spinner{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.seg{display:flex;border:2px solid var(--brand);border-radius:10px;overflow:hidden}
+.seg-btn{border:0;background:#fff;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;color:var(--brand)}
+.seg-btn.active{background:var(--brand);color:#fff}
+.quota{color:var(--muted);margin-top:14px;font-size:14px}
+.error{color:#c0392b;margin-top:10px;font-weight:600}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0 50px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.feat p{color:var(--muted);margin-top:6px}
+.pricing,.faq{padding:20px 0 50px}
+.pricing h2,.faq h2{text-align:center;font-size:34px;margin-bottom:26px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:720px;margin:0 auto}
+.plan{padding:30px;text-align:center;position:relative}
+.plan.pro{border:2px solid var(--brand)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.price{font-size:42px;font-weight:800;margin:10px 0}.price span{font-size:16px;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;color:var(--muted);margin:0 0 22px}.plan li{padding:5px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-top:8px}
+footer{text-align:center;padding:34px 20px 44px;border-top:1px solid var(--line);color:var(--muted);background:#fff}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGVia — Free AI Background Remover Online | Transparent & White Background</title>
+<meta name="description" content="Remove image backgrounds free online with AI. One click to transparent PNG or clean white background for product photos, Etsy, Shopify, eBay and Amazon listings. No sign-up, runs in your browser.">
+<meta name="keywords" content="background remover, remove background, transparent background, white background product photo, remove.bg alternative, AI background remover">
+<link rel="canonical" href="https://bgvia.com/">
+<meta property="og:title" content="BGVia — Free AI Background Remover">
+<meta property="og:description" content="One click to transparent or white-background product photos. Free, no sign-up, private — runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bgvia.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236c4cf1'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>B</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BGVia","url":"https://bgvia.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI background remover. Transparent PNG and white background product photos, processed locally in your browser."}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/">BG<span>Via</span></a>
+  <nav>
+    <a href="#tool">Tool</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a class="btn btn-sm" href="#pricing">Go Pro</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Remove image backgrounds<br>in one click</h1>
+  <p class="sub">Transparent PNG or clean white background for product photos — Etsy, Shopify, eBay &amp; Amazon ready. Free, no sign-up. Your images never leave your browser.</p>
+</section>
+
+<section id="tool" class="tool card">
+  <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload image">
+    <div class="drop-icon">⬆</div>
+    <p><strong>Drop an image here</strong> or click to choose</p>
+    <p class="hint">JPG, PNG, WebP · processed locally in your browser</p>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+
+  <div id="work" class="work" hidden>
+    <div class="preview-wrap">
+      <img id="preview" alt="Background removed result">
+      <div id="busy" class="busy" hidden>
+        <div class="spinner"></div>
+        <p id="busyText">Removing background… first run downloads the AI model (~40 MB), then it's cached.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Background">
+        <button id="bgTransparent" class="seg-btn active">Transparent</button>
+        <button id="bgWhite" class="seg-btn">White</button>
+      </div>
+      <button id="download" class="btn" disabled>Download PNG</button>
+      <button id="again" class="btn btn-ghost">New image</button>
+    </div>
+    <p id="quota" class="quota"></p>
+    <p id="error" class="error" hidden></p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feat"><h3>🔒 Private by design</h3><p>The AI model runs on your device. Product photos are never uploaded to a server.</p></div>
+  <div class="feat"><h3>🛍️ Seller-ready</h3><p>White-background exports that meet marketplace listing rules, plus transparent PNGs for ads and social.</p></div>
+  <div class="feat"><h3>⚡ No sign-up</h3><p>Drop, click, download. Free plan: 3 images a day.</p></div>
+</section>
+
+<section id="pricing" class="pricing">
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan card">
+      <h3>Free</h3><p class="price">$0</p>
+      <ul><li>3 images / day</li><li>Transparent &amp; white background</li><li>Small watermark</li></ul>
+      <a class="btn btn-ghost" href="#tool">Start free</a>
+    </div>
+    <div class="plan card pro">
+      <p class="badge">Most popular</p>
+      <h3>Pro</h3><p class="price">$6.99<span>/month</span></p>
+      <ul><li>Unlimited images</li><li>Batch processing</li><li>No watermark, full resolution</li><li>Priority support</li></ul>
+      <!-- TODO: replace href with PayPal subscription checkout link -->
+      <a class="btn" href="#pricing" id="proBtn">Go Pro — $6.99/mo</a>
+      <p class="hint">Pay with PayPal or card. Cancel anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <details><summary>Is BGVia really free?</summary><p>Yes — 3 images per day free, no account needed. Pro removes the watermark and daily limit for $6.99/month.</p></details>
+  <details><summary>Are my images uploaded to a server?</summary><p>No. The AI model runs locally in your browser, so your photos never leave your device.</p></details>
+  <details><summary>Why does the first image take longer?</summary><p>Your browser downloads the AI model once (about 40 MB) and caches it. After that, each image takes a few seconds.</p></details>
+  <details><summary>Can I use the results commercially?</summary><p>Yes, including marketplace listings, ads and social media.</p></details>
+  <details><summary>Which formats are supported?</summary><p>Upload JPG, PNG or WebP. Downloads are PNG with transparent or white background.</p></details>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 BGVia · <a href="#tool">Background remover</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></p>
+  <p class="hint">Made for online sellers. Images are processed locally in your browser.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
