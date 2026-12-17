@@ -2,6 +2,23 @@
 import { removeBackground } from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
 
 const FREE_PER_DAY = 3;
+// ---- Pro entitlement (MVP, no backend) ----
+// PayPal subscription return URL: https://bgvia.com/?pro=<unlock-code>
+// Only the SHA-256 hash of the code ships in this file. Rotate by
+// replacing the hash + the PayPal return URL if the code leaks.
+const PRO_CODE_HASH = "97d8b4fb1516526c8d2275e699f3902f8922abd946cff8e8d7a0fbdafc3d856b";
+const isPro = () => localStorage.getItem("bgvia_pro") === "1";
+async function tryActivate(code) {
+  if (!code) return false;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code.trim().toUpperCase()));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex === PRO_CODE_HASH) {
+    localStorage.setItem("bgvia_pro", "1");
+    localStorage.setItem("bgvia_pro_since", new Date().toISOString().slice(0, 10));
+    return true;
+  }
+  return false;
+}
 const $ = (id) => document.getElementById(id);
 const drop = $("drop"), fileInput = $("file"), work = $("work"), preview = $("preview");
 const busy = $("busy"), busyText = $("busyText"), downloadBtn = $("download");
@@ -21,6 +38,7 @@ function quota() {
 }
 function saveQuota(q) { localStorage.setItem("bgvia_quota", JSON.stringify(q)); }
 function renderQuota() {
+  if (isPro()) { quotaEl.innerHTML = "Pro active ✓ — unlimited images, no watermark"; return; }
   const left = Math.max(0, FREE_PER_DAY - quota().used);
   quotaEl.innerHTML = left > 0
     ? `Free plan: <strong>${left}</strong> of ${FREE_PER_DAY} images left today · <a href="#pricing">Go Pro for unlimited</a>`
@@ -40,7 +58,7 @@ $("again").addEventListener("click", () => { work.hidden = true; drop.hidden = f
 async function process(file) {
   errorEl.hidden = true;
   if (!file.type.startsWith("image/")) return showError("Please choose an image file (JPG, PNG or WebP).");
-  if (quota().used >= FREE_PER_DAY) {
+  if (!isPro() && quota().used >= FREE_PER_DAY) {
     work.hidden = false; drop.hidden = true;
     return showError("Daily free limit reached — Go Pro for unlimited images, or come back tomorrow.");
   }
@@ -81,7 +99,8 @@ async function compose() {
   const ctx = canvas.getContext("2d");
   if (bgMode === "white") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   ctx.drawImage(bmp, 0, 0);
-  // free-plan watermark (remove when Pro entitlement is wired to PayPal)
+  if (isPro()) return canvas;
+  // free-plan watermark
   const fs = Math.max(14, Math.round(canvas.width * 0.022));
   ctx.font = `600 ${fs}px system-ui, sans-serif`;
   ctx.textAlign = "right";
@@ -122,3 +141,25 @@ downloadBtn.addEventListener("click", async () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }, "image/png");
 });
+
+// ---- activation on load: ?pro=CODE from PayPal return, or manual entry ----
+(async () => {
+  const params = new URLSearchParams(location.search);
+  if (params.has("pro")) {
+    const ok = await tryActivate(params.get("pro"));
+    history.replaceState(null, "", location.pathname);
+    if (ok) { renderQuota(); alert("Welcome to BGVia Pro! Unlimited images, no watermark — active on this browser."); }
+  }
+  const btn = document.getElementById("activateBtn");
+  if (btn) btn.addEventListener("click", async () => {
+    const code = document.getElementById("activateCode").value;
+    const ok = await tryActivate(code);
+    document.getElementById("activateMsg").textContent = ok
+      ? "Pro activated on this browser ✓" : "That code doesn't look right — check your PayPal receipt email.";
+    if (ok) renderQuota();
+  });
+  if (isPro()) {
+    const proBtn = document.getElementById("proBtn");
+    if (proBtn) { proBtn.textContent = "Pro active ✓"; proBtn.href = "#tool"; }
+  }
+})();

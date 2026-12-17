@@ -79,10 +79,14 @@
     <div class="plan card pro">
       <p class="badge">Most popular</p>
       <h3>Pro</h3><p class="price">$6.99<span>/month</span></p>
-      <ul><li>Unlimited images</li><li>Batch processing</li><li>No watermark, full resolution</li><li>Priority support</li></ul>
+      <ul><li>Unlimited images</li><li>Full-resolution PNG exports</li><li>No watermark</li><li>Priority support</li></ul>
       <!-- TODO: replace href with PayPal subscription checkout link -->
       <a class="btn" href="#pricing" id="proBtn">Go Pro — $6.99/mo</a>
-      <p class="hint">Pay with PayPal or card. Cancel anytime.</p>
+      <p class="hint">Pay with PayPal or card. Cancel anytime. After payment you'll land back here and Pro activates automatically in this browser.</p>
+      <p class="hint">Already paid? Enter your unlock code:</p>
+      <p><input id="activateCode" placeholder="BGV-XXXX-XXXX-XXXX" style="padding:8px;border-radius:8px;border:1px solid #ccc;width:70%">
+      <button id="activateBtn" class="btn btn-ghost" type="button">Activate</button></p>
+      <p class="hint" id="activateMsg"></p>
     </div>
   </div>
 </section>
