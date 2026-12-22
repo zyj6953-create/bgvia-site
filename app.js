@@ -120,8 +120,9 @@ function strengthenAlpha(ctx, w, h) {
   const img = ctx.getImageData(0, 0, w, h), d = img.data;
   for (let i = 3; i < d.length; i += 4) {
     const a = d[i];
-    if (a > 140) d[i] = 255;
-    else if (a > 12) d[i] = Math.min(255, Math.round(a * 1.6));
+    if (a <= 12) d[i] = 0;            // clear background haze
+    else if (a >= 90) d[i] = 255;     // solid interior fully opaque
+    else d[i] = Math.round(255 * Math.pow((a - 12) / 78, 0.55)); // firm up soft matte
   }
   ctx.putImageData(img, 0, 0);
 }
