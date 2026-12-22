@@ -68,7 +68,9 @@ async function process(file) {
   busyText.textContent = "Removing background… first run downloads the AI model (~40 MB), then it's cached.";
   preview.removeAttribute("src");
   try {
-    resultBlob = await removeBackground(file, {
+    const input = await normalizeInput(file);
+    resultBlob = await withTimeout(removeBackground(input, {
+      model: "medium",
       progress: (key, current, total) => {
         if (total > 0 && key.startsWith("fetch")) {
           busyText.textContent = `Downloading AI model… ${Math.round(current / total * 100)}% (one time, then cached)`;
@@ -76,8 +78,8 @@ async function process(file) {
           busyText.textContent = "Removing background…";
         }
       },
-      output: { format: "image/png", quality: 1 },
-    });
+      output: { format: "image/png", quality: 1, type: "foreground" },
+    }), 240000);
     const q = quota(); q.used += 1; saveQuota(q); renderQuota();
     await renderPreview();
     downloadBtn.disabled = false;
@@ -89,6 +91,41 @@ async function process(file) {
   }
 }
 
+
+// ---- helpers: timeout, input normalization, alpha strengthening ----
+// Some phone photos are 4000px+ / rotated; feeding them raw makes the
+// model return a faint, outline-only matte on some devices. Downscale to
+// a sane size and bake EXIF orientation before inference.
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("timeout")), ms))]);
+}
+async function normalizeInput(file) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const MAX = 2048;
+    const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+    if (scale === 1 && file.type === "image/png") return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    return await new Promise(r => canvas.toBlob(r, "image/png"));
+  } catch { return file; }
+}
+// The model sometimes returns a semi-transparent foreground (preview looks
+// washed out / outline-only). Push solid interior pixels to full opacity
+// while keeping soft edges for hair/fur.
+function strengthenAlpha(ctx, w, h) {
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 3; i < d.length; i += 4) {
+    const a = d[i];
+    if (a > 140) d[i] = 255;
+    else if (a > 12) d[i] = Math.min(255, Math.round(a * 1.6));
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
 
 // ---- compose final image (bg mode + free-plan watermark) ----
@@ -97,8 +134,13 @@ async function compose() {
   const canvas = document.createElement("canvas");
   canvas.width = bmp.width; canvas.height = bmp.height;
   const ctx = canvas.getContext("2d");
-  if (bgMode === "white") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   ctx.drawImage(bmp, 0, 0);
+  strengthenAlpha(ctx, canvas.width, canvas.height);
+  if (bgMode === "white") {
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = "source-over";
+  }
   if (isPro()) return canvas;
   // free-plan watermark
   const fs = Math.max(14, Math.round(canvas.width * 0.022));
@@ -112,11 +154,11 @@ async function compose() {
 async function renderPreview() {
   const canvas = await compose();
   document.querySelector(".preview-wrap").classList.toggle("white", bgMode === "white");
-  canvas.toBlob((blob) => {
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
-    objectUrl = URL.createObjectURL(blob);
-    preview.src = objectUrl;
-  }, "image/png");
+  const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = URL.createObjectURL(blob);
+  preview.src = objectUrl;
+  await preview.decode().catch(() => {});
 }
 
 // ---- background toggle ----

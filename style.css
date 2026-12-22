@@ -1,4 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 :root{--brand:#6c4cf1;--brand2:#8b6cff;--ink:#17142b;--muted:#5b5670;--bg:#f7f6fc;--card:#fff;--line:#e6e2f5}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 a{color:var(--brand);text-decoration:none}
